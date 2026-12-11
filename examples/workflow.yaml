@@ -1,0 +1,42 @@
+name: Auth and Orders Workflow
+description: Verify login token issuance, profile access, and orders retrieval.
+stop_on_failure: true
+timeout: 10
+variables:
+  base_url: https://api.example.com
+steps:
+  - name: Login
+    url: "{{base_url}}/auth/login"
+    method: POST
+    expected_status: 200
+    json:
+      username: "${API_USERNAME}"
+      password: "${API_PASSWORD}"
+    required_fields:
+      - access_token
+      - user.id
+    extract:
+      auth_token: $.access_token
+      user_id: user.id
+
+  - name: Get User Profile
+    url: "{{base_url}}/users/{{user_id}}"
+    method: GET
+    expected_status: 200
+    headers:
+      Authorization: "Bearer {{auth_token}}"
+    required_fields:
+      - id
+      - name
+      - email
+    expected_values:
+      status: active
+
+  - name: Get User Orders
+    url: "{{base_url}}/users/{{user_id}}/orders"
+    method: GET
+    expected_status: 200
+    headers:
+      Authorization: "Bearer {{auth_token}}"
+    required_fields:
+      - orders

@@ -1,0 +1,55 @@
+project:
+  name: EndpointIQ Example Suite
+
+monitoring:
+  interval: 60
+  timeout: 10
+  retries: 2
+  concurrency: 5
+
+performance:
+  slow_threshold_ms: 1000
+
+storage:
+  type: sqlite
+  path: ./endpointiq.db
+  enabled: true
+  retention_days: 30
+
+security:
+  verify_ssl: true
+  allow_private_networks: false
+
+notifications:
+  triggers:
+    on_unavailable: true
+    on_repeated_errors: true
+    repeated_error_threshold: 3
+    on_slow_response: true
+    on_recovery: true
+    cooldown_seconds: 300
+  slack:
+    enabled: false
+    webhook_url_env: SLACK_WEBHOOK_URL
+  email:
+    enabled: false
+    smtp_host: smtp.example.com
+    smtp_port: 587
+    username_env: SMTP_USER
+    password_env: SMTP_PASSWORD
+    from_addr: alerts@example.com
+    to_addrs:
+      - oncall@example.com
+
+endpoints:
+  - name: Users API
+    url: https://example.com/api/users
+    method: GET
+    expected_status: 200
+    enabled: true
+
+  - name: Products API
+    url: https://example.com/api/products
+    method: GET
+    expected_status: 200
+    enabled: true

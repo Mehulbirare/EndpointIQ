@@ -1,0 +1,108 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "endpointiq"
+dynamic = ["version"]
+description = "Monitor Smarter. Test Better. Build Reliably. Lightweight Python toolkit for API monitoring, testing, validation, and reliability tracking."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "EndpointIQ Contributors" },
+]
+keywords = [
+    "api",
+    "monitoring",
+    "testing",
+    "healthcheck",
+    "performance",
+    "validation",
+    "workflow",
+    "cli",
+    "httpx",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+    "Topic :: System :: Monitoring",
+    "Typing :: Typed",
+]
+dependencies = [
+    "httpx>=0.27.0",
+    "pydantic>=2.6.0",
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "pyyaml>=6.0.1",
+    "jsonschema>=4.21.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.4.0",
+    "build>=1.2.0",
+    "twine>=5.0.0",
+]
+
+[project.scripts]
+endpointiq = "endpointiq.cli.main:app"
+
+[project.urls]
+Homepage = "https://github.com/endpointiq/endpointiq"
+Documentation = "https://github.com/endpointiq/endpointiq#readme"
+Repository = "https://github.com/endpointiq/endpointiq"
+Issues = "https://github.com/endpointiq/endpointiq/issues"
+
+[tool.hatch.version]
+path = "endpointiq/version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["endpointiq"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/endpointiq",
+    "/tests",
+    "/examples",
+    "/docs",
+    "/README.md",
+    "/LICENSE",
+    "/CONTRIBUTING.md",
+    "/CHANGELOG.md",
+    "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.coverage.run]
+source = ["endpointiq"]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+show_missing = true
